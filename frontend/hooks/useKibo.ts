@@ -426,3 +426,5 @@ function parseContractError(e: unknown): string {
   }
   return "Transaction failed. Please try again.";
 }
+
+export type Kibo = ReturnType<typeof useKibo>;

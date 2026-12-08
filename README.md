@@ -25,7 +25,7 @@ Kibo turns saving into a streak game:
 
 | Action | Result |
 |--------|--------|
-| Deposit 0.01 to 1 cUSD | Streak +1, 20h cooldown starts |
+| Deposit 0.0001 to 1 cUSD | Streak +1, 20h cooldown starts |
 | Hit day 7, 14, 21... | Claim milestone reward from shared pool |
 | Miss a day | Streak resets (shields absorb 1 miss) |
 | Reach 30 / 90 / 180 / 365 days | Earn Bronze, Silver, Gold, Diamond badge |
@@ -39,14 +39,14 @@ Kibo turns saving into a streak game:
 ## Features
 
 - **Streak system** — 20h cooldown, milestone rewards every 7 days, escalating tiers
-- **Streak shields** — up to 3 miss-absorbers earned at milestones
-- **Streak recovery** — pay `brokenStreak x 0.01 cUSD` (capped at 0.1) to restore
+- **Streak shields** — up to 3, earned by claiming a milestone or depositing within 2h after the cooldown
+- **Streak recovery** — pay `brokenStreak x 0.0001 cUSD` (capped at 0.1) to restore
 - **Badge system** — Bronze (30d), Silver (90d), Gold (180d), Diamond (365d), stored on-chain
 - **Savings goal** — set a cUSD target, track progress with a live bar
 - **Referral system** — 5% of referee's first deposit credited to referrer, claimable anytime
 - **Sponsor deposit** — `depositFor(address)` pays a friend's daily deposit
 - **Leaderboard** — top 20 savers by streak, read directly from contract
-- **Non-custodial** — funds sit in contract, withdrawable anytime
+- **Non-custodial** — withdraw anytime (5% penalty to the reward pool, 1% for savers who claimed a milestone and saved more than they earned)
 
 ---
 
@@ -77,7 +77,6 @@ kibo-sdk/     Framework-agnostic TypeScript SDK
 yarn
 
 # Run the frontend locally
-cd frontend
 yarn dev
 ```
 
@@ -93,6 +92,13 @@ cp .env.example .env
 NEXT_PUBLIC_KIBO_ADDRESS=0xb103Ef63431753317BeFb1AAfCB7C6E0e0fbCe12
 PRIVATE_KEY=           # only needed for deploy
 CELOSCAN_API_KEY=      # only needed for verify
+```
+
+### Contract
+
+```bash
+yarn compile
+yarn workspace @kibo/hardhat test
 ```
 
 ### Contract deploy
@@ -112,12 +118,15 @@ yarn verify:celo
 
 ## SDK
 
+The SDK lives in [`kibo-sdk/`](kibo-sdk) and is not published to npm. Build it from the workspace:
+
 ```bash
-npm install kibo-sdk
+yarn workspace @kibo/sdk build
 ```
 
 ```ts
-import { getUser, deposit, depositFor, setGoal, recoverStreak, claimReferralReward } from "kibo-sdk";
+import { getUser, deposit, depositFor, setGoal, recoverStreak, claimReferralReward } from "@kibo/sdk";
+import { parseUnits } from "viem";
 
 // Read
 const user = await getUser("0xYourAddress");
@@ -144,6 +153,7 @@ await claimReferralReward(walletClient);
 | Day 7 | 0.005 cUSD |
 | Day 14+ | 0.012 cUSD |
 | Day 35+ | 0.025 cUSD |
+| Day 49+ | 0.05 cUSD |
 
 Rewards come from a shared pool funded by a 0.5% fee on each deposit.
 
@@ -156,9 +166,11 @@ kibo/
 ├── sc/
 │   ├── contracts/Kibo.sol       # Main savings contract
 │   ├── deploy/                  # Hardhat deploy scripts
+│   ├── test/                    # Contract tests
 │   └── hardhat.config.ts
 ├── frontend/
-│   ├── app/page.tsx             # Full UI (home, leaderboard, info tabs)
+│   ├── app/page.tsx             # Wallet state and tab layout
+│   ├── components/              # Screens: landing, home cards, leaderboard, info
 │   ├── components/ui/           # shadcn/ui components
 │   ├── hooks/useKibo.ts         # wagmi hook for all contract interactions
 │   └── lib/kibo-abi.ts          # ABI + contract addresses

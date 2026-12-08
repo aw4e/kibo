@@ -32,7 +32,7 @@ const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? "https://kibo.vercel.app";
 
 export const metadata: Metadata = {
   title: "Kibo — Daily Savings Streak",
-  description: "Deposit 0.01 cUSD daily, build your streak, earn rewards on Celo.",
+  description: "Deposit cUSD daily, build your streak, earn rewards on Celo.",
   manifest: "/manifest.json",
   icons: {
     icon: "/kibo.png",
@@ -51,9 +51,6 @@ export const metadata: Metadata = {
     title: "Kibo — Daily Savings Streak",
     description: "Save daily on Celo. Build your streak. Earn every 7 days.",
     images: [`${APP_URL}/api/og`],
-  },
-  other: {
-    "talentapp:project_verification": "876ddf77b1b760c74f107494b623050f0ac7e82204002c5343de1cc275f30a12b3d1741dff5652553193ac4a8753abb656a22e9271eef94623f7aa0f77bdd284",
   },
 };
 

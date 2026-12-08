@@ -3,18 +3,17 @@ import Lottie from "lottie-react";
 import { cn } from "@/lib/utils";
 
 interface LottieIconProps {
-  path: string;
+  animationData: object;
   size?: number;
   loop?: boolean;
   autoplay?: boolean;
   className?: string;
-  speed?: number;
 }
 
-export function LottieIcon({ path, size = 32, loop = true, autoplay = true, className }: LottieIconProps) {
+export function LottieIcon({ animationData, size = 32, loop = true, autoplay = true, className }: LottieIconProps) {
   return (
     <Lottie
-      path={path}
+      animationData={animationData}
       loop={loop}
       autoplay={autoplay}
       style={{ width: size, height: size, display: "block" }}

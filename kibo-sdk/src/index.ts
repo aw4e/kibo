@@ -191,7 +191,7 @@ export interface LeaderboardEntry {
 
 // ── Client factory ───────────────────────────────────────────────
 
-export function createKiboClient(rpcUrl = "https://felo-rpc.celo.org"): PublicClient {
+export function createKiboClient(rpcUrl = "https://forno.celo.org"): PublicClient {
   return createPublicClient({ chain: celo, transport: http(rpcUrl) }) as PublicClient;
 }
 

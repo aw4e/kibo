@@ -25,14 +25,11 @@ dist/
 build/
 out/
 .next/
-packages/react-app/.next/
 
 # Hardhat
-packages/hardhat/artifacts/
-packages/hardhat/cache/
-packages/hardhat/typechain-types/
-packages/hardhat/deployments/celo/
-packages/hardhat/deployments/alfajores/
+sc/artifacts/
+sc/cache/
+sc/typechain-types/
 
 # Logs
 *.log

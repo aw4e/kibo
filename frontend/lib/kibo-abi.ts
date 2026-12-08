@@ -1,4 +1,6 @@
-export const KIBO_ADDRESS = process.env.NEXT_PUBLIC_KIBO_ADDRESS as `0x${string}`;
+// Defaults to the Celo mainnet deployment so a fresh clone works without a .env file.
+export const KIBO_ADDRESS = (process.env.NEXT_PUBLIC_KIBO_ADDRESS ??
+  "0xb103Ef63431753317BeFb1AAfCB7C6E0e0fbCe12") as `0x${string}`;
 export const CUSD_ADDRESS = "0x765DE816845861e75A25fCA122bb6898B8B1282a" as `0x${string}`;
 
 export const KIBO_ABI = [
